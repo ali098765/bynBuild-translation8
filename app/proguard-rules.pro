@@ -1,0 +1,1 @@
+# مترجمه Android release rules

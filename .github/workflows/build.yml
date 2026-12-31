@@ -1,0 +1,32 @@
+name: Build مترجمه APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Grant Gradle permission
+        run: chmod +x gradlew
+      - name: Build APKs
+        run: ./gradlew assembleDebug assembleRelease --no-daemon
+      - name: Upload APK files
+        uses: actions/upload-artifact@v4
+        with:
+          name: motarjama-apks
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
